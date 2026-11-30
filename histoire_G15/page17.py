@@ -26,6 +26,7 @@ def page17(gameState: dict) -> int:
         print("1 - Prendre le fragment du picto-mère et retourner à la plage")
         choix: str = input("> ")
         if choix == "1":
+            gameState["checkpoint_falaise"] = True
             res = 13 #retourne à la plage
         else:
             print("Choix invalide.")
