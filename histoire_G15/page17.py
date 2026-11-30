@@ -1,21 +1,22 @@
 def page17(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
 
-    print("Vous arrivez au sommet. Vous le reconnaissez car il était dessiné dans le carnet de votre soeur. En vous approchant un peu plus vous trouvez un des fragments du picto-mère. Une énigme se dresse devant vous.")
+    print("Vous arrivez au sommet. Vous le reconnaissez car il était dessiné dans le carnet de votre soeur. En vous approchant un peu plus vous trouvez un des fragments du picto-mère. Une énigme se dresse devant vous, gravée dans la roche de la montagne, probablement par des prêtres dans le passé.")
     
-    print("énoncé enigme à faire")
+    print("En regroupant les pierres du sanctuaire par 3, il en reste 2 ; par 5, il en reste 3 ; et elles sont moins de 30 : combien y a-t-il de pierres, sachant que leur nombre est pair ?")
+")
 
     if gameState["culpabilité"] == False:
-        print("indice sophie")
+        print("Sophie tira sur la manche de son grand frère, juste devant la porte du temple. Écoute, j'ai remarqué un truc ! Les nombres qui laissent 3 quand on les range par paquets de 5, ils finissent toujours par 3 ou par 8. Regarde : 3, 8, 13, 18, 23, 28. Maintenant, teste-les un par un avec les paquets de 3... et n'oublie pas que les prêtres adorent les nombres pairs !")
 
     reponse_enigme: str = input("Donner votre réponse\n> ")
 
-    while (reponse_enigme != "reponse (chiffre)") or (gameState["vie"] != 0): #on éxécute la boucle tant que la réponse n'est pas bonne ou que le joueur a encore de la vie
-        if reponse_enigme != "reponse (chiffre)":
+    while (reponse_enigme != "8") and (gameState["vie"] != 0): #on éxécute la boucle tant que la réponse n'est pas bonne ou que le joueur a encore de la vie
+        if reponse_enigme != "8":
             gameState["vie"] = gameState["vie"] - 1
+            print("Vous avez échoué, la malédiction de l'énigme vous frappe. Il vous reste", gameState["vie"], "points de vie.")
             reponse_enigme: str = input("Donner votre réponse\n> ")
-            print("Vous avez échoué, ...", gameState["vie"])
-        elif reponse_enigme == "reponse (chiffre)":
+        elif reponse_enigme == "8":
             print("Vous avez réussi l'énigme !")
 
 
