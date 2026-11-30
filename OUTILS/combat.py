@@ -15,10 +15,10 @@ attaques_proche: list = [{"nom": "attaque2-1", "degats": 1},{"nom": "attaque2-2"
 
 def choisir_attaque(attaques: list) -> dict:
     '''
-    affiche les attaques qu'on choisit et renvoies le dict associé
+    affiche les attaques qu'on choisit et renvoie le dict associé
     '''
     compteur: int = 0 #initialise un compteur qui permet de mettre un numéro devant chaque attaque
-    while compteur < len(attaques): # len(attaques) permet de récupérer le nombre exacte d'attaque dans nos 2 listes du début
+    while compteur < len(attaques): # len(attaques) permet de récupérer le nombre exact d'attaques dans nos 2 listes du début
         print(compteur + 1, "-", attaques[compteur]["nom"], "(", attaques[compteur]["degats"], "degats)") #on ajoute 1 au compteur pour que le premier numéro d'attaque ne soit pas 0
         compteur = compteur + 1
     numero: int = int(input("Votre attaque (numéro) : "))
@@ -30,8 +30,8 @@ def attaquer(monstre: dict, attaques: list, portee: str) -> None:
     '''
     on attaque en prenant en compte la faiblesse de l'adversaire (la portée)
     '''
-    attaque: dict = choisir_attaque(attaques) #on récupère l'attaque choisit par le joueur
-    degats: int = attaque["degats"] #on récupère la valeur de dégat de l'attaque qui est stocké dans nos 2 listes du débuts (attaques est une liste, on lui donne la valeur d'une des 2 listes dans la fonction tour_joueur)
+    attaque: dict = choisir_attaque(attaques) #on récupère l'attaque choisie par le joueur
+    degats: int = attaque["degats"] #on récupère la valeur de dégâts de l'attaque qui est stockée dans nos 2 listes du début (attaques est une liste, on lui donne la valeur d'une des 2 listes dans la fonction tour_joueur)
     if monstre["portee_faible"] == portee:
         print( monstre["nom"], "est faible a cette distance.")
         degats = degats*2
@@ -41,7 +41,7 @@ def attaquer(monstre: dict, attaques: list, portee: str) -> None:
 
 def tour_joueur(gameState: dict, monstre: dict) -> None:
     '''
-    tour du joueur, il chosiit quelle attaque faire
+    tour du joueur, il choisit quelle attaque utiliser
     '''
     if gameState["vie"] > 0:
         print("--- Que voulez vous faire ? ---")
@@ -53,7 +53,7 @@ def tour_joueur(gameState: dict, monstre: dict) -> None:
         elif choix == "2":
             attaquer(monstre, attaques_proche, "proche")#donne les valeurs que la fonction attaquer va prendre, dans ce cas là elle prendra la liste d'attaque proche
         else:
-            print("Choix inconnu, vous perdez votre tour !")
+            print("Choix inconnu, votre tour est gâché !")
 
 
 def tour_nevron(gameState: dict, monstre: dict) -> None:
