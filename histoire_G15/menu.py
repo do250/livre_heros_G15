@@ -13,5 +13,5 @@ def menu() -> dict:
         "checkpoint_foret": False,
         "checkpoint_ruine": False
     }
-    print(f"Bienvenue, {nom} ! Force : {gameState['force']}, Vie : {gameState['vie']}\n")
+    print(f"Bienvenue, {nom} ! Vitesse : {gameState['vitesse']}, Vie : {gameState['vie']}\n")
     return gameState
