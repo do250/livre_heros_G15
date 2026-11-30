@@ -14,7 +14,7 @@ def page17(gameState: dict) -> int:
         if reponse_enigme != "reponse (chiffre)":
             gameState["vie"] = gameState["vie"] - 1
             reponse_enigme: str = input("Donner votre réponse\n> ")
-            print("Vous avez faux, ...", gameState["vie"])
+            print("Vous avez échoué, ...", gameState["vie"])
         elif reponse_enigme == "reponse (chiffre)":
             print("Vous avez réussi l'énigme !")
 
@@ -22,12 +22,13 @@ def page17(gameState: dict) -> int:
 
     if gameState["vie"] == 0: #on vérifie que à la fin de l'énigme, le joueur a encore de la vie
         res = -1
-    elif choix == "1":
+    else:
         print("1 - Prendre le fragment du picto-mère et retourner à la plage")
         choix: str = input("> ")
-        res = 13 #retourne à la plage
-    else:
-        print("Choix invalide.")
-        res = 17                  # on reste sur cette page
+        if choix == "1":
+            res = 13 #retourne à la plage
+        else:
+            print("Choix invalide.")
+            res = 17                  # on reste sur cette page
 
     return res

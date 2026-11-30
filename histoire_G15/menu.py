@@ -9,6 +9,9 @@ def menu() -> dict:
         "culpabilité": False,
         "vent_fort": False,
         "inventaire": [],
+        "checkpoint_falaise": False,
+        "checkpoint_foret": False,
+        "checkpoint_ruine": False
     }
     print(f"Bienvenue, {nom} ! Force : {gameState['force']}, Vie : {gameState['vie']}\n")
     return gameState
