@@ -14,9 +14,9 @@ def page13(gameState: dict) -> int:
     choix: str = input("> ")
 
     if choix == "1" and gameState["checkpoint_falaise"] == False: # on met deux conditions car si le joueur a déjà fait la zone 1 mais sélectionne "1" sur le clavier, alors on lui retourne "Choix invalide."
-        res = 14
+        res = 14 #1ere page falaise
     elif choix == "2" and gameState["checkpoint_foret"] == False:
-        res = 99 #1ere page foret blanche
+        res = 21 #1ere page foret blanche
     elif choix == "3" and gameState["checkpoint_ruine"] == False:
         res = 99 #1ere page ruines ateliers
     else:
