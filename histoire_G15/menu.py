@@ -5,12 +5,12 @@ def menu() -> dict:
     gameState: dict = {
         "nom": nom,
         "vie": 30,
-        "vie_max": 30,
+        "vie_max": 40,
         "vitesse": 11,
         "bonus_degats": 0,
         "inventaire": [{"nom": "picto de guérison", "soin": 10}],
         "culpabilité": False, #permet de savoir si votre soeur vous accompagne ou non dans l'aventure
-        "vent_fort": False,
+        "vent_fort": False, #cf page15
         "checkpoint_falaise": False, #permet de savoir si le joueur a déjà atteint le checkpoint de la falaise (afin de ne pas lui faire revivre la scène)
         "checkpoint_foret": False, #permet de savoir si le joueur a déjà atteint le checkpoint de la forêt (afin de ne pas lui faire revivre la scène)
         "checkpoint_ruine": False, #permet de savoir si le joueur a déjà atteint le checkpoint de la ruine (afin de ne pas lui faire revivre la scène)
