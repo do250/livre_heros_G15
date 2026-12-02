@@ -11,12 +11,12 @@ def page16(gameState: dict) -> int:
     else:
         print("Vous poursuivez, en toute sécurité. Vous vous retrouvez face à un Névron (monstre).")
 
+        resultat_combat: bool = combat_nevron_classique(gameState)
+        if resultat_combat == True:
+            print("Vous avez gagné !")
+            res = 17
+        elif resultat_combat == False:
+            res = -1
 
-    resultat_combat: bool = combat_nevron_classique(gameState)
-    if resultat_combat == True:
-        print("Vous avez gagné !")
-        res = 17
-    elif resultat_combat == False:
-        res = -1
-
+    
     return res

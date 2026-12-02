@@ -6,7 +6,7 @@ def page24(gameState: dict) -> int:
     choix: str = input("> ")
 
     if choix == "1":
-        res = 24
+        res = 25
     elif choix == "2":
         res = 26 
     else:

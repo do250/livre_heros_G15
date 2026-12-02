@@ -18,8 +18,9 @@ def page17(gameState: dict) -> int:
             gameState["vie"] = gameState["vie"] - 1
             print("Vous avez échoué, la malédiction de l'énigme vous frappe. Il vous reste", gameState["vie"], "points de vie.")
             reponse_enigme: str = input("Donner votre réponse\n> ")
-        elif reponse_enigme == "8":
-            print("Vous avez réussi l'énigme !")
+            
+    if reponse_enigme == "8":
+        print("Vous avez réussi l'énigme !")
 
 
 
