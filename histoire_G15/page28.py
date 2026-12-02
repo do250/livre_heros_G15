@@ -1,7 +1,9 @@
+#page fragment picto mere, enigme ? lore ? / pas oublié de rajouter gameState["checkpoint_foret"] = True 
+
 def page28(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
 
-    print("")#page fragment picto mere, enigme ? lore ?
+    print("")
     print("1 - choix1   2 - choix2")
     choix: str = input("> ")
 

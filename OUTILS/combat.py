@@ -16,6 +16,9 @@ attaques_proche: list = [{"nom": "attaque2-1", "degats": 1},{"nom": "attaque2-2"
 def choisir_attaque(attaques: list) -> dict:
     '''
     affiche les attaques qu'on choisit et renvoie le dict associé
+
+    entrée : attaques : list [{"nom": str, "degats": int}]
+    sortie : dict {"nom": str, "degats": int}
     '''
     compteur: int = 0 #initialise un compteur qui permet de mettre un numéro devant chaque attaque
     while compteur < len(attaques): # len(attaques) permet de récupérer le nombre exact d'attaques dans nos 2 listes du début
@@ -29,6 +32,11 @@ def choisir_attaque(attaques: list) -> dict:
 def attaquer(monstre: dict, attaques: list, portee: str) -> None:
     '''
     on attaque en prenant en compte la faiblesse de l'adversaire (la portée)
+
+    entrée : monstre : dict {"nom": str, "vie": int, "force": int, "vitesse": int, "portee_faible": str}
+             attaques : list [{"nom": str, "degats": int}]
+             portee : str ("proche" ou "loin")
+    sortie : None
     '''
     attaque: dict = choisir_attaque(attaques) #on récupère l'attaque choisie par le joueur
     degats: int = attaque["degats"] #on récupère la valeur de dégâts de l'attaque qui est stockée dans nos 2 listes du début (attaques est une liste, on lui donne la valeur d'une des 2 listes dans la fonction tour_joueur)
@@ -42,6 +50,10 @@ def attaquer(monstre: dict, attaques: list, portee: str) -> None:
 def tour_joueur(gameState: dict, monstre: dict) -> None:
     '''
     tour du joueur, il choisit quelle attaque utiliser
+
+    entrée : gameState : dict {"vie": int, "vitesse": int}
+             monstre : dict {"nom": str, "vie": int, "force": int, "vitesse": int, "portee_faible": str}
+    sortie : None
     '''
     if gameState["vie"] > 0:
         print("--- Que voulez vous faire ? ---")
@@ -59,6 +71,10 @@ def tour_joueur(gameState: dict, monstre: dict) -> None:
 def tour_nevron(gameState: dict, monstre: dict) -> None:
     '''
     tour du monstre, il joue tout seul
+
+    entrée : gameState : dict {"vie": int, "vitesse": int}
+             monstre : dict {"nom": str, "vie": int, "force": int, "vitesse": int, "portee_faible": str}
+    sortie : None
     '''
     if monstre["vie"] > 0:
         gameState["vie"] = gameState["vie"] - monstre["force"]
@@ -68,14 +84,11 @@ def tour_nevron(gameState: dict, monstre: dict) -> None:
 
 def combat(gameState: dict, monstre: dict) -> bool:
     '''
-    Combat générique entre le héros et un monstre.
+    Combat entre le héros et un monstre. Retourne True si le héros gagne, False s'il perd.
     
-        gameState : le dictionnaire du jeu (contient "vie" et "force" du héros)
-        monstre   : un dictionnaire avec les clés "nom", "vie" et "force"
-    
-        Retourne True si le héros gagne, False s'il perd.
-        Les points de vie du héros perdus pendant le combat sont retirés
-        de gameState["vie"].
+    entrée : gameState : dict {"vie": int, "vitesse": int}
+             monstre : dict {"nom": str, "vie": int, "force": int, "vitesse": int, "portee_faible": str}
+    sortie : bool
     '''
     res: bool = False
     while gameState["vie"] > 0 and monstre["vie"] > 0: #on regarde si le joueur et le monstre ont encore de la vie, sinon le combat s'arrête
