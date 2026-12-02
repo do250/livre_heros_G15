@@ -24,22 +24,34 @@ def choisir_attaque(attaques: list) -> dict:
     while compteur < len(attaques): # len(attaques) permet de récupérer le nombre exact d'attaques dans nos 2 listes du début
         print(compteur + 1, "-", attaques[compteur]["nom"], "(", attaques[compteur]["degats"], "degats)") #on ajoute 1 au compteur pour que le premier numéro d'attaque ne soit pas 0
         compteur = compteur + 1
-    numero: int = int(input("Votre attaque (numéro) : "))
-    res = attaques[numero - 1] #on soustrait 1 au compteur pour retrouver le bon numéro (car on avait ajouté +1 juste avant)
+
+    res: dict = attaques[0] #on initialise res avec la première attaque de la liste
+    saisie_valide: bool = False #on initialise une variable qui permet de savoir si la saisie du joueur est valide ou non (si le joueur a bien choisi un numéro d'attaque)
+    while saisie_valide == False:
+        numero: str = input("Votre attaque (numéro) : ")
+        if numero.isdigit() and 1 <= int(numero) <= len(attaques): #isdigit() permet de vérifier si la saisie est un chiffre (renvoie False pour "abc", "-2", " " etc...), et on vérifie que le chiffre est bien compris entre 1 et le nombre d'attaques 
+            saisie_valide = True #si la saisie est valide, on met la variable à True pour sortir de la boucle while
+            res = attaques[int(numero) - 1] #on soustrait 1 au compteur pour retrouver le bon numéro (car on avait ajouté +1 juste avant) (la liste commence à 0 alors que l'affichage commence à 1)
+        else:
+            print("Choix invalide. Entrez un numéro entre 1 et", len(attaques))
     return res
+    
 
-
-def attaquer(monstre: dict, attaques: list, portee: str) -> None:
+def attaquer(gameState: dict, monstre: dict, attaques: list, portee: str) -> None:
     '''
     on attaque en prenant en compte la faiblesse de l'adversaire (la portée)
 
-    entrée : monstre : dict {"nom": str, "vie": int, "force": int, "vitesse": int, "portee_faible": str}
+    entrée : gameState : dict {}
+             monstre : dict {"nom": str, "vie": int, "force": int, "vitesse": int, "portee_faible": str}
              attaques : list [{"nom": str, "degats": int}]
              portee : str ("proche" ou "loin")
     sortie : None
     '''
     attaque: dict = choisir_attaque(attaques) #on récupère l'attaque choisie par le joueur
     degats: int = attaque["degats"] #on récupère la valeur de dégâts de l'attaque qui est stockée dans nos 2 listes du début (attaques est une liste, on lui donne la valeur d'une des 2 listes dans la fonction tour_joueur)
+    degats = degats + gameState["bonus_degats"] #on ajoute le bonus permanent donné par les objets utilisés (cf utiliser_objet)
+    if gameState["bonus_degats"] > 0:
+        print("Votre bonus de dégâts s'applique : +", gameState["bonus_degats"])
     if monstre["portee_faible"] == portee:
         print( monstre["nom"], "est faible a cette distance.")
         degats = degats*2
@@ -47,11 +59,54 @@ def attaquer(monstre: dict, attaques: list, portee: str) -> None:
     print("Votre", attaque["nom"], "inflige", degats, "dégats a", monstre["nom"], ". Il lui reste", monstre["vie"], "points de vie.")
 
 
+def utiliser_objet(gameState: dict) -> None:
+    '''
+    ouvre l'inventaire et utilise l'objet choisi
+    Chaque effet est une clé de l'objet : un objet peut avoir un ou plusieurs effets
+        "soin"    : rend des points de vie
+        "degats"  : augmente de facon permanente les dégâts de toutes les attaques
+        "vitesse" : augmente de facon permanente la vitesse 
+
+    entrée : gameState : dict {}
+    sortie : None
+    '''
+    if len(gameState["inventaire"]) == 0: #len(inventaire) permet de savoir si le joueur a au moins un objet
+        print("Votre inventaire est vide.")
+    else:
+        compteur: int = 0#initialise un compteur qui permet de mettre un numéro devant chaque objet dans l'inventaire
+        while compteur < len(gameState["inventaire"]):
+            print(compteur + 1, "-", gameState["inventaire"][compteur]["nom"])
+            compteur = compteur + 1 #on ajoute 1 au compteur pour que le premier numéro d'objet ne soit pas 0
+        numero: str = input("Quel objet utiliser (numéro) : ") 
+        if numero.isdigit() and 1 <= int(numero) <= len(gameState["inventaire"]): #isdigit() permet de vérifier si la saisie est un chiffre (renvoie False pour "abc", "-2", " " etc...), et on vérifie que le numéro est bien compris entre 1 et le nombre d'objets dans l'inventaire
+            objet: dict = gameState["inventaire"][int(numero) - 1] #on soustrait 1 car la liste commence à 0 alors que l'affichage commence à 1
+            effet: bool = False #on initialise une variable qui permet de savoir si l'objet a eu un effet ou non (si l'objet n'a pas d'effet connu on prévient le joueur)
+            if "soin" in objet: #effet 1 : rend des points de vie
+                gameState["vie"] = gameState["vie"] + objet["soin"]
+                if gameState["vie"] > gameState["vie_max"]: #on ne peut pas dépasser la vie maximale du personnage
+                    gameState["vie"] = gameState["vie_max"]
+                print("Vous utilisez", objet["nom"], ". Vous récupérez", objet["soin"], "points de vie. Il vous reste", gameState["vie"], "points de vie.")
+                effet = True
+            if "degats" in objet: #effet 2 : bonus permanent de dégâts
+                gameState["bonus_degats"] = gameState["bonus_degats"] + objet["degats"]
+                print("Vous utilisez", objet["nom"], ". Toutes vos attaques infligeront désormais", objet["degats"], "dégats de plus.")
+                effet = True
+            if "vitesse" in objet: #effet 3 : bonus permanent de vitesse
+                gameState["vitesse"] = gameState["vitesse"] + objet["vitesse"]
+                print("Vous utilisez", objet["nom"], ". Votre vitesse passe à", gameState["vitesse"], ".")
+                effet = True
+            if effet == False:
+                print("Vous utilisez", objet["nom"], ". Rien ne se passe.")
+            gameState["inventaire"].pop(int(numero) - 1) #pop() permet de supprimer l'objet utilisé de l'inventaire, on soustrait 1 pour retrouver le bon numéro (car on avait ajouté +1 juste avant)
+        else:
+            print("Choix invalide, votre tour est gâché !")
+
+
 def tour_joueur(gameState: dict, monstre: dict) -> None:
     '''
     tour du joueur, il choisit quelle attaque utiliser
 
-    entrée : gameState : dict {"vie": int, "vitesse": int}
+    entrée : gameState : dict {}
              monstre : dict {"nom": str, "vie": int, "force": int, "vitesse": int, "portee_faible": str}
     sortie : None
     '''
@@ -59,11 +114,14 @@ def tour_joueur(gameState: dict, monstre: dict) -> None:
         print("--- Que voulez vous faire ? ---")
         print("1 : Attaquer de loin")
         print("2 : Attaquer de près")
+        print("3 : Utiliser un objet")
         choix: str = input("Votre choix :")
         if choix == "1":
-            attaquer(monstre, attaques_loin, "loin") #donne les valeurs que la fonction attaquer va prendre, dans ce cas là elle prendra la liste d'attaque loin
+            attaquer(gameState, monstre, attaques_loin, "loin") #donne les valeurs que la fonction attaquer va prendre, dans ce cas là elle prendra la liste d'attaque loin
         elif choix == "2":
-            attaquer(monstre, attaques_proche, "proche")#donne les valeurs que la fonction attaquer va prendre, dans ce cas là elle prendra la liste d'attaque proche
+            attaquer(gameState, monstre, attaques_proche, "proche")#donne les valeurs que la fonction attaquer va prendre, dans ce cas là elle prendra la liste d'attaque proche
+        elif choix == "3":
+            utiliser_objet(gameState)
         else:
             print("Choix inconnu, votre tour est gâché !")
 
