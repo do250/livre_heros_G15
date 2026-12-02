@@ -9,7 +9,7 @@ def menu() -> dict:
         "vitesse": 11,
         "bonus_degats": 0,
         "inventaire": [{"nom": "picto de guérison", "soin": 10}],
-        "culpabilité": False, #permet de savoir si votre soeur vous accomagne ou non dans l'aventure
+        "culpabilité": False, #permet de savoir si votre soeur vous accompagne ou non dans l'aventure
         "vent_fort": False,
         "checkpoint_falaise": False, #permet de savoir si le joueur a déjà atteint le checkpoint de la falaise (afin de ne pas lui faire revivre la scène)
         "checkpoint_foret": False, #permet de savoir si le joueur a déjà atteint le checkpoint de la forêt (afin de ne pas lui faire revivre la scène)
