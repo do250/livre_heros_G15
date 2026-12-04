@@ -31,6 +31,7 @@ def page17(gameState: dict) -> int:
         choix: str = input("> ")
         if choix == "1":
             gameState["checkpoint_falaise"] = True
+            gameState["fragment_picto_mere"] = gameState["fragment_picto_mere"] + 1
             res = 13 #retourne à la plage
         else:
             print("Choix invalide.")

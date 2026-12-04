@@ -1,11 +1,11 @@
-from OUTILS.combat import combat_nevron_sentinelle
+from OUTILS.combat import combat_nevron_gardien
 
 def page27(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
 
     print("Le Névron n'a pas aimé votre provocation et se met en position de combat. Vous vous préparez à l'affronter.")
 
-    resultat_combat: bool = combat_nevron_sentinelle(gameState)
+    resultat_combat: bool = combat_nevron_gardien(gameState)
     if resultat_combat == True:
         print("Vous remportez le combat et poursuivez.")
         res = 28
