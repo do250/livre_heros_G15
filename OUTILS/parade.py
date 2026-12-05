@@ -23,13 +23,13 @@ def parade(gameState: dict) -> bool:
     compteur = 0 #on réutilise le compteur pour afficher la séquence (les 2 compteurs sont indépendants c'est juste pour ne pas créer une nouvelle variable)
     
     while compteur < len(coups):
-        sequence = sequence + coups[compteur] + " "  #on ajoute le coup et un espace pour que ce soit plus lisible
+        sequence = sequence + coups[compteur] + " " #on ajoute le coup et un espace pour que ce soit plus lisible
         compteur = compteur + 1
     
-    print("Le Névron des coups de pinceau :")
-    print(sequence)
+    print("Le Névron attaque avec des coups de pinceau :")
+    print("\n",sequence,"\n") #on affiche la séquence de coups à mémoriser
 
-    print("Mémorisez-la, puis appuyez sur une touche pour lancer la parade.")
+    print("Mémorisez bien la séquence, puis appuyez sur une touche pour lancer la parade.")
     input("> ")# le joueur lance la parade quand il a mémorisé
 
     print("\n" * 100) #on ajoute 100 lignes vides pour faire disparaître tout le texte précédent de l'écran et que le joueur ne puisse pas tricher en regardant la séquence
@@ -45,11 +45,11 @@ def parade(gameState: dict) -> bool:
     print("Temps :", round(duree, 1), "secondes.") #round(duree) permet d'arrondir le chiffre à l'unité, round(duree, 1) permet d'arrondir à 1 chiffre après la virgule
 
     if duree <= temps_parade and reponse == sequence: #si le joueur a tapé la bonne séquence dans le temps imparti
-        print("PARADE PARFAITE ! Le coup est repoussé au dernier moment.")
+        print("PARADE PARFAITE ! L'attaque est repoussée au dernier moment.")
         res = True
     elif duree > temps_parade:#si le joueur a mis trop de temps à taper la séquence
-        print("Trop lent ! Le coup arrive avant la fin de votre parade.")
+        print("Trop lent ! L'attaque arrive avant la fin de votre parade.")
     else:
-        print("Parade manquée ! Vous encaissez le coup de plein fouet.")
+        print("Parade manquée ! Vous encaissez l'attaque de pleine force.")
 
     return res
