@@ -3,7 +3,7 @@ def page28(gameState: dict) -> int:
 
     print("Juste en dessous de la statue vous remarquez des dessins gravés dans la pierre.")
 
-    #mini jeu (truc iconique) (faire dans outils)
+    #rajouter jeu volley_gestral (changer texte pour introduire gestral), si victoire alors picto-mère, si défaite alors on négocie avec le gestral
     
     print("Après cela, vous remarquez que les dessins représentent un picto-mère qui pointe vers 4 chemins différents. Vous comprenez qu'un quatrième chemin existe, mais qu'il faut prendre les 3 fragments du picto-mère et retourner à la plage pour y accéder.")
     print("1 - Prendre le fragment du picto-mère et retourner à la plage")
