@@ -1,5 +1,7 @@
 # Contexte : les Gestrals sont des créatures innofensives elles sont présentes dans l'histoire, ce ne sont pas des ennemis, ici on vient juste jouer au volley avec eux
 
+import random
+
 choix_possible: list = ["Smash", "Amortie", "Contre"]
 points_victoire: int = 3  # le premier à 3 points gagne le match
 
@@ -61,9 +63,9 @@ def volley_gestral(gameState: dict) -> bool:
             print("Point pour le Gestral :", choix_possible[coup_gestral], "bat", choix_possible[coup_joueur], "!")
             score_gestral = score_gestral + 1
 
-        if score_joueur == points_victoire: #le match est fini quand on a atteint le nombre de points de victoire (points_victoire)
-            print("VICTOIRE ! Le Gestral vous serre la main !")
-            res = True
-        else:
-            print("Le Gestral lève les bras : VICTOIRE du Gestral !")
+    if score_joueur == points_victoire: #le match est fini quand on a atteint le nombre de points de victoire (points_victoire)
+        print("VICTOIRE ! Le Gestral vous serre la main !")
+        res = True
+    else:
+        print("Le Gestral lève les bras : VICTOIRE du Gestral !")
     return res

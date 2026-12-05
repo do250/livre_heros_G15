@@ -23,7 +23,7 @@ def parade(gameState: dict) -> bool:
     compteur = 0 #on réutilise le compteur pour afficher la séquence (les 2 compteurs sont indépendants c'est juste pour ne pas créer une nouvelle variable)
     
     while compteur < len(coups):
-        sequence = sequence + coups[compteur] + " " #on ajoute le coup et un espace pour que ce soit plus lisible
+        sequence = sequence + coups[compteur] #on ajoute le coup dans la séquence
         compteur = compteur + 1
     
     print("Le Névron attaque avec des coups de pinceau :")

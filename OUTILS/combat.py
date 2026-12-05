@@ -91,6 +91,7 @@ def utiliser_objet(gameState: dict) -> None:
                 effet = True
             if effet == False:
                 print("Vous utilisez", objet["nom"], ". Rien ne se passe.")
+
             gameState["inventaire"].pop(int(numero) - 1) #pop() permet de supprimer l'objet utilisé de l'inventaire, on soustrait 1 pour retrouver le bon numéro (car on avait ajouté +1 juste avant)
         else:
             print("Choix invalide, votre tour est gâché !")
@@ -136,8 +137,8 @@ def tour_nevron(gameState: dict, monstre: dict) -> None:
             if reussite == True:
                 print("Vous parez l'attaque : vous ne subissez aucun dégât !")
             else:
-            gameState["vie"] = gameState["vie"] - monstre["force"]
-            print(monstre["nom"], "vous attaque de", monstre["force"], "dégats. Il vous reste",gameState["vie"], "points de vie.")
+                gameState["vie"] = gameState["vie"] - monstre["force"]
+                print(monstre["nom"], "vous attaque de", monstre["force"], "dégats. Il vous reste",gameState["vie"], "points de vie.")
         else:# attaque normale impossible à parer
             gameState["vie"] = gameState["vie"] - monstre["force"]
             print(monstre["nom"], "vous attaque de", monstre["force"], "dégats. Il vous reste",gameState["vie"], "points de vie.")
