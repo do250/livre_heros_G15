@@ -27,7 +27,7 @@ def parade(gameState: dict) -> bool:
         compteur = compteur + 1
     
     print("Le Névron attaque avec des coups de pinceau :")
-    print("\n",sequence,"\n") #on affiche la séquence de coups à mémoriser
+    print(sequence) #on affiche la séquence de coups à mémoriser
 
     print("Mémorisez bien la séquence, puis appuyez sur une touche pour lancer la parade.")
     input("> ")# le joueur lance la parade quand il a mémorisé

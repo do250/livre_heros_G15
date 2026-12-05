@@ -69,3 +69,4 @@ def volley_gestral(gameState: dict) -> bool:
     else:
         print("Le Gestral lève les bras : VICTOIRE du Gestral !")
     return res
+    
