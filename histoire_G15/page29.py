@@ -6,7 +6,7 @@ def page29(gameState: dict) -> int:
     gameState["vitesse"] = gameState["vitesse"] - 5
 
     if gameState["culpabilité"] == False:
-        print("Votre soeur tombe se prend les pieds dans une racine et tombe. En essayant de l'aider, vous vous blessez.")
+        print("Votre soeur tombe se prend les pieds dans une racine et tombe. En essayant de l'aider, vous vous blessez, vous commencez à saigner.")
         gameState["saignement"] = True
 
     print("1 - Partir le plus vite possible de cet endroit sombre")

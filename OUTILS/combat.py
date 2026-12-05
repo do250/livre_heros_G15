@@ -1,13 +1,7 @@
-"""
-Fonctions annexes pour les combats.
+import random
+from OUTILS.parade import parade
 
-Ces fonctions ne décident JAMAIS de la page suivante : elles retournent
-une information (ici True / False) et c'est la page qui choisit la suite.
-
-Pour les utiliser dans une page :
-    from OUTILS.combat import combat_dragon
-"""
-
+chance_parade: int = 5  # 1 chance sur 5 qu'une attaque du Névron soit parable
 
 attaques_loin: list = [{"nom": "attaque1-1", "degats": 1},{"nom": "attaque1-2", "degats": 2}] #liste de dictionnaire, chaque dictionnaire représente une attaque
 attaques_proche: list = [{"nom": "attaque2-1", "degats": 1},{"nom": "attaque2-2", "degats": 2}]#liste de dictionnaire, chaque dictionnaire représente une attaque
@@ -130,21 +124,30 @@ def tour_nevron(gameState: dict, monstre: dict) -> None:
     '''
     tour du monstre, il joue tout seul
 
-    entrée : gameState : dict {"vie": int, "vitesse": int}
+    entrée : gameState : dict {}
              monstre : dict {"nom": str, "vie": int, "force": int, "vitesse": int, "portee_faible": str}
     sortie : None
     '''
     if monstre["vie"] > 0:
-        gameState["vie"] = gameState["vie"] - monstre["force"]
-        print(monstre["nom"], "vous attaque de", monstre["force"], "dégats. Il vous reste",
-              gameState["vie"], "points de vie.")
+        tirage: int = random.randint(1, chance_parade) # génération d'un nombre aléatoire entre 1 et chance_parade
+        if tirage == 1: #si la valeur tirée est égale à 1, alors l'attaque est parable
+            print(monstre["nom"], "prépare une attaque que vous pouvez parer !")
+            reussite: bool = parade(gameState)# on lance la fonction parade
+            if reussite == True:
+                print("Vous parez l'attaque : vous ne subissez aucun dégât !")
+            else:
+            gameState["vie"] = gameState["vie"] - monstre["force"]
+            print(monstre["nom"], "vous attaque de", monstre["force"], "dégats. Il vous reste",gameState["vie"], "points de vie.")
+        else:# attaque normale impossible à parer
+            gameState["vie"] = gameState["vie"] - monstre["force"]
+            print(monstre["nom"], "vous attaque de", monstre["force"], "dégats. Il vous reste",gameState["vie"], "points de vie.")
 
 
 def combat(gameState: dict, monstre: dict) -> bool:
     '''
     Combat entre le héros et un monstre. Retourne True si le héros gagne, False s'il perd.
     
-    entrée : gameState : dict {"vie": int, "vitesse": int}
+    entrée : gameState : dict {}
              monstre : dict {"nom": str, "vie": int, "force": int, "vitesse": int, "portee_faible": str}
     sortie : bool
     '''
