@@ -1,4 +1,4 @@
-from OUTILS.volley import volley_gestral
+from OUTILS.volley_gestral import volley_gestral
 
 def page28(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
