@@ -1,7 +1,7 @@
 import random
 from OUTILS.parade import parade
 
-chance_parade: int = 5  # 1 chance sur 5 qu'une attaque du Névron soit parable
+chance_parade: int = 3  # 1 chance sur 3 qu'une attaque du Névron soit parable
 
 attaques_loin: list = [{"nom": "attaque1", "degats": 3},{"nom": "attaque2", "degats": 8}] #liste de dictionnaire, chaque dictionnaire représente une attaque
 attaques_proche: list = [{"nom": "attaque1", "degats": 3},{"nom": "attaque2", "degats": 8}]#liste de dictionnaire, chaque dictionnaire représente une attaque
