@@ -3,8 +3,8 @@ from OUTILS.parade import parade
 
 chance_parade: int = 5  # 1 chance sur 5 qu'une attaque du Névron soit parable
 
-attaques_loin: list = [{"nom": "attaque1-1", "degats": 1},{"nom": "attaque1-2", "degats": 2}] #liste de dictionnaire, chaque dictionnaire représente une attaque
-attaques_proche: list = [{"nom": "attaque2-1", "degats": 1},{"nom": "attaque2-2", "degats": 2}]#liste de dictionnaire, chaque dictionnaire représente une attaque
+attaques_loin: list = [{"nom": "attaque1", "degats": 3},{"nom": "attaque2", "degats": 8}] #liste de dictionnaire, chaque dictionnaire représente une attaque
+attaques_proche: list = [{"nom": "attaque1", "degats": 3},{"nom": "attaque2", "degats": 8}]#liste de dictionnaire, chaque dictionnaire représente une attaque
 
 
 def choisir_attaque(attaques: list) -> dict:
