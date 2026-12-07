@@ -1,7 +1,7 @@
 def page28(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
 
-    print("Juste en dessous de la statue vous remarquez des dessins gravés dans la pierre.")
+    print("Juste en dessous de la statue vous remarquez des dessins gravés dans la pierre. (suite pas encore écrite)")
 
     #rajouter jeu volley_gestral (changer texte pour introduire gestral), si victoire alors picto-mère, si défaite alors on négocie avec le gestral
     

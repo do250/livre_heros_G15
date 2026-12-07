@@ -4,9 +4,9 @@ def menu() -> dict:
     nom: str = input("Quel est votre nom ? ")
     gameState: dict = {
         "nom": nom,
-        "vie": 30,
+        "vie": 40,
         "vie_max": 40,
-        "vitesse": 11,
+        "vitesse": 15,
         "bonus_degats": 0,
         "inventaire": [{"nom": "picto de guérison", "soin": 10}],
         "culpabilité": False, #permet de savoir si votre soeur vous accompagne ou non dans l'aventure
