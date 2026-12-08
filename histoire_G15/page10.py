@@ -1,4 +1,8 @@
+from OUTILS.confort_de_jeu import effacer
+from OUTILS.confort_de_jeu import passer_suite
+
 def page10(gameState: dict) -> int:
+    effacer()
     res: int = -2                     # par défaut : cas non prévu
 
     if gameState["culpabilité"] == True:
@@ -10,9 +14,11 @@ def page10(gameState: dict) -> int:
     choix: str = input("> ")
 
     if choix == "1":
+        passer_suite()
         res = 11
     else:
         print("Choix invalide.")
+        passer_suite()
         res = 10                  # on reste sur cette page
 
     return res

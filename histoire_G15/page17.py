@@ -1,6 +1,9 @@
 from ASCII.ascii_enigme import ascii_enigme
+from OUTILS.confort_de_jeu import effacer
+from OUTILS.confort_de_jeu import passer_suite
 
 def page17(gameState: dict) -> int:
+    effacer()
     res: int = -2                     # par défaut : cas non prévu
 
     print("Vous arrivez au sommet. Vous le reconnaissez car il était dessiné dans le carnet de votre soeur. En vous approchant un peu plus vous trouvez un des fragments du picto-mère. Une énigme se dresse devant vous, gravée dans la roche de la montagne, probablement par des prêtres dans le passé.")
@@ -25,6 +28,7 @@ def page17(gameState: dict) -> int:
 
 
     if gameState["vie"] == 0: #on vérifie que à la fin de l'énigme, le joueur a encore de la vie
+        passer_suite()
         res = -1
     else:
         print("1 - Prendre le fragment du picto-mère et retourner à la plage")
@@ -32,9 +36,11 @@ def page17(gameState: dict) -> int:
         if choix == "1":
             gameState["checkpoint_falaise"] = True
             gameState["fragment_picto_mere"] = gameState["fragment_picto_mere"] + 1
+            passer_suite()
             res = 13 #retourne à la plage
         else:
             print("Choix invalide.")
+            passer_suite()
             res = 17                  # on reste sur cette page
 
     return res

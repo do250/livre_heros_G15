@@ -1,7 +1,7 @@
-from OUTILS.parade import parade
+from OUTILS.confort_de_jeu import effacer
 
 def page1(gameState: dict) -> int:
-
+    effacer()
     
     res: int = -2                     # par défaut : cas non prévu
 
@@ -11,12 +11,16 @@ def page1(gameState: dict) -> int:
     choix: str = input("> ")
 
     if choix == "1":
+        input("\033[0;37m(Appuyer sur Entrée pour continuer)\033[0m")
         res = 2
     elif choix == "2":
+        print("Un sentiment de culpabilité vous envahi.")
         gameState["culpabilité"] = True
+        input("\033[0;37m(Appuyer sur Entrée pour continuer)\033[0m")
         res = 5
     else:
         print("Choix invalide.")
+        input("\033[0;37m(Appuyer sur Entrée pour continuer)\033[0m")
         res = 1                  # on reste sur cette page
 
     return res

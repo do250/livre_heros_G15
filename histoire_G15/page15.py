@@ -1,6 +1,9 @@
 import random
+from OUTILS.confort_de_jeu import effacer
+from OUTILS.confort_de_jeu import passer_suite
 
 def page15(gameState: dict) -> int:
+    effacer()
     res: int = -2                     # par défaut : cas non prévu
 
     print("En prenant le chemin court vous passez sur le bord d'un ravin. Une corde permet de continuer le chemin. Cependant, la corde semble fragile et risque de rompre.")
@@ -19,11 +22,14 @@ def page15(gameState: dict) -> int:
 
 
     if choix == "1":
+        passer_suite()
         res = 16
     elif choix == "2":
+        passer_suite()
         res = 18
     else:
         print("Choix invalide.")
+        passer_suite()
         res = 15                  # on reste sur cette page
 
     return res

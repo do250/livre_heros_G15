@@ -1,6 +1,9 @@
 import random
+from OUTILS.confort_de_jeu import effacer
+from OUTILS.confort_de_jeu import passer_suite
 
 def page7(gameState: dict) -> int:
+    effacer()
     res: int = -2                     # par défaut : cas non prévu
 
     print("Vous avez accepter de jouer.")
@@ -13,19 +16,24 @@ def page7(gameState: dict) -> int:
     if choix == "1":
         if pile_ou_face == "pile":
             print("Vous avez gagné.")
+            passer_suite()
             res = 8
         else:
             print("Vous avez perdu.")
+            passer_suite()
             res = 9
     elif choix == "2":
         if pile_ou_face == "face":
             print("Vous avez gagné.")
+            passer_suite()
             res = 8
         else:
             print("Vous avez perdu.")
+            passer_suite()
             res = 9
     else:
         print("Choix invalide.")
+        passer_suite()
         res = 7    
 
     return res

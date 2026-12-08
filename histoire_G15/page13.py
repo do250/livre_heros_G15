@@ -1,4 +1,8 @@
+from OUTILS.confort_de_jeu import effacer
+from OUTILS.confort_de_jeu import passer_suite
+
 def page13(gameState: dict) -> int:
+    effacer()
     res: int = -2                     # par défaut : cas non prévu
 
     print("Trois chemins s'offrent à vous. Se diriger vers :")
@@ -16,16 +20,21 @@ def page13(gameState: dict) -> int:
     choix: str = input("> ")
 
     if choix == "1" and gameState["checkpoint_falaise"] == False: # on met deux conditions car si le joueur a déjà fait la zone 1 mais sélectionne "1" sur le clavier, alors on lui retourne "Choix invalide."
+        passer_suite()
         res = 14 #1ere page falaise
     elif choix == "2" and gameState["checkpoint_foret"] == False:
+        passer_suite()
         res = 21 #1ere page foret blanche
     elif choix == "3" and gameState["checkpoint_ruine"] == False:
+        passer_suite()
         res = 13 #1ere page ruines ateliers
         print("page pas encore faite")
     elif choix == "4" and gameState["fragment_picto_mere"] == 3:
+        passer_suite()
         res = 13 #1ere page atelier de la peintresse
     else:
         print("Choix invalide.")
+        passer_suite()
         res = 13                  # on reste sur cette page
 
     return res
