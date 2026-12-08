@@ -5,7 +5,7 @@ def page25(gameState: dict) -> int:
     effacer()
     res: int = -2                     # par défaut : cas non prévu
 
-    print("En partageant votre histoire avec l'Hermite, il vous regarde avec un air grave. Il vous dit qu'il comprend votre inquiétude pour votre soeur, mais qu'il ne peut pas vous aider davantage. Cependant, il vous remercie d'avoir partagé cette information avec lui et vous offre un picto d'attaque.")
+    print("En partageant votre histoire avec l'Hermite, il vous regarde avec un air grave. \nIl vous dit qu'il comprend votre inquiétude pour votre soeur, mais qu'il ne peut pas vous aider davantage. \nCependant, il vous remercie d'avoir partagé cette information avec lui et vous offre un picto d'attaque.")
     print("1 - Prendre le picto nommé '...'   2 - Prendre le picto nommé '...'")
     choix: str = input("> ")
 

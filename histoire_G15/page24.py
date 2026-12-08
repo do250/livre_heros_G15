@@ -5,7 +5,7 @@ def page24(gameState: dict) -> int:
     effacer()
     res: int = -2                     # par défaut : cas non prévu
 
-    print("L'Hermite vous raconte la légende des rêveurs d'Illumis. Il vous raconte que certaines personnes sont capables de voir l'avenir dans leurs rêves.")
+    print("L'Hermite vous raconte la légende des rêveurs d'Illumis. \nIl vous raconte que certaines personnes sont capables de voir l'avenir dans leurs rêves.")
     print("1 - Lui parler de votre soeur   2 - Ne rien lui dire, il pourrait être dangereux")
     choix: str = input("> ")
 

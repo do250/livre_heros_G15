@@ -6,7 +6,7 @@ def page20(gameState: dict) -> int:
     effacer()
     res: int = -2                     # par défaut : cas non prévu
 
-    print("Vous arrivez juste avant le sommet de la falaise. Vous apercevez un fragment du picto-mère tout en haut. Mais un Névron se dresse devant vous !")
+    print("Vous arrivez juste avant le sommet de la falaise. \nVous apercevez un fragment du picto-mère tout en haut. Mais un Névron se dresse devant vous !")
 
     resultat_combat: bool = combat_nevron_classique(gameState)
     if resultat_combat == True:

@@ -5,15 +5,15 @@ def page29(gameState: dict) -> int:
     effacer()
     res: int = -2                     # par défaut : cas non prévu
 
-    print("La forêt s'assombrit. Vous vous enfoncez tellement que vous ne voyez plus le ciel. Vous ressentez un sentiment d'oppression.")
-    print("Le sentiment d'oppression vous fait perdre de la vitesse. Vous vous sentez plus lent. Votre vitesse passe de", gameState["vitesse"], "à", gameState["vitesse"] - 5)
+    print("La forêt s'assombrit. \nVous vous enfoncez tellement que vous ne voyez plus le ciel. \nVous ressentez un sentiment d'oppression.\n")
+    print("Le sentiment d'oppression vous fait perdre de la vitesse. \nVous vous sentez plus lent. Votre vitesse passe de", gameState["vitesse"], "à", gameState["vitesse"] - 5)
     gameState["vitesse"] = gameState["vitesse"] - 5
 
     if gameState["culpabilité"] == False:
-        print("Votre soeur se prend les pieds dans une racine et tombe. En essayant de l'aider, vous vous blessez, vous commencez à saigner.")
+        print("\nVotre soeur se prend les pieds dans une racine et tombe. \nEn essayant de l'aider, vous vous blessez, vous commencez à saigner.")
         gameState["saignement"] = True
 
-    print("1 - Partir le plus vite possible de cet endroit sombre")
+    print("\n1 - Partir le plus vite possible de cet endroit sombre")
     choix: str = input("> ")
 
     if choix == "1":

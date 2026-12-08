@@ -74,7 +74,7 @@ def utiliser_objet(gameState: dict) -> None:
         numero: str = input("Quel objet utiliser (numéro) : ") 
         if numero.isdigit() and 1 <= int(numero) <= len(gameState["inventaire"]): #isdigit() permet de vérifier si la saisie est un chiffre (renvoie False pour "abc", "-2", " " etc...), et on vérifie que le numéro est bien compris entre 1 et le nombre d'objets dans l'inventaire
             objet: dict = gameState["inventaire"][int(numero) - 1] #on soustrait 1 car la liste commence à 0 alors que l'affichage commence à 1
-            effet: bool = False #on initialise une variable qui permet de savoir si l'objet a eu un effet ou non (si l'objet n'a pas d'effet connu on prévient le joueur)
+            effet: bool = False #on initialise une variable qui permet de savoir si l'objet a eu un effet ou non (si l'objet n'a pas d'effet connu on prévient le joueur) (cela permet d'ajouter des objets qui ne servent a rien)
             if "soin" in objet: #effet 1 : rend des points de vie
                 gameState["vie"] = gameState["vie"] + objet["soin"]
                 if gameState["vie"] > gameState["vie_max"]: #on ne peut pas dépasser la vie maximale du personnage

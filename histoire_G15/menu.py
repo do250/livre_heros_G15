@@ -9,13 +9,14 @@ def menu() -> dict:
         "vitesse": 15,
         "bonus_degats": 0,
         "inventaire": [{"nom": "picto de guérison", "soin": 10}],
-        "culpabilité": False, #permet de savoir si votre soeur vous accompagne ou non dans l'aventure
+        "culpabilité": False, #permet de savoir si votre soeur vous accompagne ou non dans l'aventure (False si elle est présente, True si elle n'est pas présente)
         "vent_fort": False, #cf page15
         "checkpoint_falaise": False, #permet de savoir si le joueur a déjà atteint le checkpoint de la falaise (afin de ne pas lui faire revivre la scène)
         "checkpoint_foret": False, #permet de savoir si le joueur a déjà atteint le checkpoint de la forêt (afin de ne pas lui faire revivre la scène)
         "checkpoint_ruine": False, #permet de savoir si le joueur a déjà atteint le checkpoint de la ruine (afin de ne pas lui faire revivre la scène)
         "saignement": False,
-        "fragment_picto_mere": 0 #permet de savoir combien de fragments du picto-mère le joueur a récupéré
+        "fragment_picto_mere": 0, #permet de savoir combien de fragments du picto-mère le joueur a récupéré
+        "indice_atelier" : False
     }
     print(f"Bienvenue, {nom} ! Vitesse : {gameState['vitesse']}, Vie : {gameState['vie']}\n")
     input("\033[0;37m(Appuyer sur Entrée pour continuer)\033[0m")

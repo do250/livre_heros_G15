@@ -8,7 +8,7 @@ def page11(gameState: dict) -> int:
     print("Vous arrivez sur une plage, un vieil homme est présent.")
     
     if gameState["culpabilité"] == False:
-        print("Sophie vous conseille d'aller lui parler car elle l'a déjà vu dans ses rêves. Il pourrait vous donner des informations importantes.")
+        print("Sophie vous conseille d'aller lui parler car elle l'a déjà vu dans ses rêves. \nIl pourrait vous donner des informations importantes.")
 
     print("1 - Aller lui parler  2 - L'ignorer")
     choix: str = input("> ")

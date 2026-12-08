@@ -6,7 +6,7 @@ def page27(gameState: dict) -> int:
     effacer()
     res: int = -2                     # par défaut : cas non prévu
 
-    print("Le Névron n'a pas aimé votre provocation et se met en position de combat. Vous vous préparez à l'affronter.")
+    print("Le Névron n'a pas aimé votre provocation et se met en position de combat. \nVous vous préparez à l'affronter.")
 
     resultat_combat: bool = combat_nevron_gardien(gameState)
     if resultat_combat == True:

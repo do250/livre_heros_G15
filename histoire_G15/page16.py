@@ -13,7 +13,7 @@ def page16(gameState: dict) -> int:
         passer_suite()
         res = -1
     else:
-        print("Vous poursuivez, en toute sécurité. Vous vous retrouvez face à un Névron (monstre).")
+        print("Vous poursuivez, en toute sécurité. Vous vous retrouvez face à un Névron (monstre) !")
 
         resultat_combat: bool = combat_nevron_classique(gameState)
         if resultat_combat == True:

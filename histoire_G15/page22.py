@@ -6,7 +6,7 @@ def page22(gameState: dict) -> int:
     effacer()
     res: int = -2                     # par défaut : cas non prévu
 
-    print("En arrivant dans la clairière, vous apercevez un Névron qui semble vous attendre. Il se met en position de combat.")
+    print("En arrivant dans la clairière, vous apercevez un Névron qui semble vous attendre. \nIl se met en position de combat.")
 
     resultat_combat: bool = combat_nevron_sentinelle(gameState)
     if resultat_combat == True:

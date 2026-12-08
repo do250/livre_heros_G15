@@ -5,7 +5,7 @@ def page14(gameState: dict) -> int:
     effacer()
     res: int = -2                     # par défaut : cas non prévu
 
-    print("En arrivant devant la falaise, vous vous retrouvez devant 2 chemins. L'un paraît risqué mais court, l'autre est trop long pour voir ce qu'il cache.")
+    print("En arrivant devant la falaise, vous vous retrouvez devant 2 chemins. \nL'un paraît risqué mais court, l'autre est trop long pour voir ce qu'il cache.")
     print("1 - Prendre le chemin court   2 - Prendre le chemin long")
     choix: str = input("> ")
 

@@ -5,7 +5,7 @@ def page8(gameState: dict) -> int:
     effacer()
     res: int = -2                     # par défaut : cas non prévu
 
-    print("Comme promis le recruteur vous offre une récompense. Vous avez le choix entre un picto de vie et un picto de vitesse.")
+    print("Comme promis le recruteur vous offre une récompense. \nVous avez le choix entre un picto de vie et un picto de vitesse.")
     print("1 - Prendre le picto de vie   2 - Prendre le picto de vitesse")
     choix: str = input("> ")
 
