@@ -1,7 +1,7 @@
 def page9(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
 
-    print("Vous avez perdu, vous décidez d'offrir un picto de vitesse ou de force.")
+    print("Vous avez perdu, vous décidez d'offrir un picto de vitesse.")
     print("1 - Offrir un picto de vitesse")
     choix: str = input("> ")
 

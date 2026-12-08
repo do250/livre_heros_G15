@@ -1,4 +1,8 @@
+from OUTILS.parade import parade
+
 def page1(gameState: dict) -> int:
+
+    
     res: int = -2                     # par défaut : cas non prévu
 
     print("Vous vous réveillez à Illumis, la cloche retentit. La gomme est passée cette nuit. Chaque année, la peintresse passe et efface un centième de la population. Cela dure depuis pas moins de 67 ans. Cette nuit, votre voisin a disparu.")
@@ -9,6 +13,7 @@ def page1(gameState: dict) -> int:
     if choix == "1":
         res = 2
     elif choix == "2":
+        gameState["culpabilité"] = True
         res = 5
     else:
         print("Choix invalide.")

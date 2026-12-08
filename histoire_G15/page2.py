@@ -9,6 +9,7 @@ def page2(gameState: dict) -> int:
     if choix == "1":
         res = 3
     elif choix == "2":
+        gameState["culpabilité"] = True
         res = 5
     else:
         print("Choix invalide.")
