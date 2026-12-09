@@ -16,7 +16,9 @@ def menu() -> dict:
         "checkpoint_ruine": False, #permet de savoir si le joueur a déjà atteint le checkpoint de la ruine (afin de ne pas lui faire revivre la scène)
         "saignement": False,
         "fragment_picto_mere": 0, #permet de savoir combien de fragments du picto-mère le joueur a récupéré
-        "indice_atelier" : False
+        "indice_atelier" : False,
+        "tissu_arrache" : False,
+        "toile_detruite": False
     }
     print(f"Bienvenue, {nom} ! Vitesse : {gameState['vitesse']}, Vie : {gameState['vie']}\n")
     input("\033[0;37m(Appuyer sur Entrée pour continuer)\033[0m")

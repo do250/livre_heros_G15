@@ -185,7 +185,7 @@ def combat_nevron_gardien(gameState: dict) -> bool:
     return res
 
 def combat_broyeur_toiles(gameState: dict) -> bool:
-    """Combat contre le boss des ruines : le Broyeur de Toiles. Retourne True si le héros gagne."""
+    """Combat contre un névron (monstre). Retourne True si le héros gagne."""
     monstre: dict = {"nom": "Broyeur de Toiles", "vie": 60, "force": 10, "vitesse": 14,"portee_faible": "proche"}
     res: bool = combat(gameState, monstre)
     return res
