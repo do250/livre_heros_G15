@@ -25,16 +25,19 @@ def page39(gameState: dict) -> int:
         print("Vous arrache un bout de tissu de la toile. Il reste chaud dans votre main, comme s'il vivait encore.")
         print("Quelque part, très loin, un pinceau s'arrête de peindre. \nElle sait que vous venez...")
         gameState["tissu_arrache"] = True
+        print("Vous retournez à la plage.")
         passer_suite()
         res = 13
     elif choix == "2":
         print("Vous déchirez la toile arrachée jusqu'au dernier bout. Un cri résonne dans toute la pièce.")
         print("Elle l'a senti et elle est furieuse mais ses yeux et ses oreilles viennent de s'effacer. \nElle ne sait plus rien de vous...")
         gameState["toile_detruite"] = True
+        print("Vous retournez à la plage.")
         passer_suite()
         res = 13
     elif choix == "3":
         print("Vous ne touchez à rien. \nEn vous éloignant, vous auriez juré que l'oeil peint au fond de la salle vous a suivi du regard puis a arreté avec un air indiférent...")
+        print("Vous retournez à la plage.")
         passer_suite()
         res = 13
     else:
