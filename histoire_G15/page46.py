@@ -9,7 +9,7 @@ def page46(gameState: dict) -> int:
     effacer()
     res: int = -2                     # par défaut : cas non prévu
 
-    print("Vous continuez vers le coeur de l'Atelier. \nLa Peintresse lève son long pinceau long et peint un trait immense qui traverse tout l'atelier. \nL'attaque est lente et vous pouvez la parer !\n")
+    print("Vous continuez vers le coeur de l'Atelier. \nLa Peintresse lève son long pinceau et peint un trait immense qui traverse tout l'atelier. \nL'attaque est lente et vous pouvez la parer !\n")
 
     reussite: bool = parade(gameState)
     if reussite == True:
