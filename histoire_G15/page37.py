@@ -22,7 +22,7 @@ def page37(gameState: dict) -> int:
                 reponse_enigme: str = input("Donner votre réponse\n> ")
 
     if gameState["vie"] <= 0: #on vérifie quee joueur a encore de la vie
-    passer_suite()
+        passer_suite()
         res = -1
     else:
         print("\nLes trois sceaux s'ouvrent l'un après l'autre. La porte de pierre fini par s'ouvrir.")

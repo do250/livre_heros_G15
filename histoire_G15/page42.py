@@ -18,11 +18,11 @@ def page42(gameState: dict) -> int:
     if choix == "1":
         gagne: bool = plus_ou_moins() #le mini-jeu dans OUTILS/plus_ou_moins.py
         if gagne == True:
-            print("\nLe vieux Névron vous tend le picto du rêve éveillé. \nMais la galerie entière vient de bouger. Quelque chose sait que vous êtes là...")
+            print("\nLe vieux Névron vous tend une toile ou le picto du rêve éveillé est présent.\nSophie et vous touchez cette toile pour récupérer le picto. \nMais la galerie entière vient de bouger. Quelque chose sait que vous êtes là...")
             gameState["inventaire"].append({"nom": "picto du rêve éveillé", "soin": 15})
             gameState["toile_sophie_touchee"] = True
         else:
-            print("\nLe vieux Névron secoue la tête, il est déçu... Vous continuez sans le picto.")
+            print("\nLe vieux Névron secoue la tête, il est déçu... \nVous continuez sans toucher la toile et surtout sans le picto.")
         passer_suite()
         res = 43
     elif choix == "2":

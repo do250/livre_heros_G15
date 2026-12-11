@@ -18,7 +18,9 @@ def menu() -> dict:
         "fragment_picto_mere": 0, #permet de savoir combien de fragments du picto-mère le joueur a récupéré
         "indice_atelier" : False,
         "tissu_arrache" : False,
-        "toile_detruite": False
+        "toile_detruite": False,
+        "toile_sophie_touchee": False,
+        "sophie_gommee" : False
     }
     print(f"Bienvenue, {nom} ! Vitesse : {gameState['vitesse']}, Vie : {gameState['vie']}\n")
     input("\033[0;37m(Appuyer sur Entrée pour continuer)\033[0m")
