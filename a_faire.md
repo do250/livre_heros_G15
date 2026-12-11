@@ -8,3 +8,5 @@ choix difficulté
 rajouter un Névron sans faiblesse
 rajouter plus d'objet
 combat: esquive + précision (en gros on peut louper une attaque si on est pas assez précis)
+
+FAIRE GRAPHE !!!

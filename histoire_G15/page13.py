@@ -30,7 +30,7 @@ def page13(gameState: dict) -> int:
         res = 30 #1ere page ruines ateliers
     elif choix == "4" and gameState["fragment_picto_mere"] == 3:
         passer_suite()
-        res = 99 #1ere page atelier de la peintresse
+        res = 40 #1ere page atelier de la peintresse
     else:
         print("Choix invalide.")
         passer_suite()
