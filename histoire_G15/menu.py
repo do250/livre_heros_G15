@@ -23,5 +23,5 @@ def menu() -> dict:
         "sophie_gommee" : False
     }
     print(f"Bienvenue, {nom} ! Vitesse : {gameState['vitesse']}, Vie : {gameState['vie']}\n")
-    input("\033[0;37m(Appuyer sur Entrée pour continuer)\033[0m")
+    input("\033[0;37m(Appuyer sur Entrée pour continuer)\033[0m") #explication cf OUTILS/confort_de_jeu.py
     return gameState

@@ -12,9 +12,8 @@ def page32(gameState: dict) -> int:
 
     if choix == "1":
         print("\nVous traversez la toile. Le monde peint vous aspire, puis vous recrache au milieu de l'atelier de l'apprenti.")
-        print("Accroché au mur, un picto rare brille : le picto de la Toile Vivante. Vos attaques gagnent en puissance !")
-        gameState["bonus_degats"] = gameState["bonus_degats"] + 3
-        print("Votre bonus de dégâts passe à :", gameState["bonus_degats"])
+        print("Accroché au mur, un picto rare brille : le picto de la Toile Vivante. Vous le récuperez.")
+        gameState["inventaire"].append({"nom": "picto de la toile vivante", "vitesse": 5})
         passer_suite()
         res = 34
     elif choix == "2":

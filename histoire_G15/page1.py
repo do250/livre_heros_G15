@@ -11,16 +11,16 @@ def page1(gameState: dict) -> int:
     choix: str = input("> ")
 
     if choix == "1":
-        input("\033[0;37m(Appuyer sur Entrée pour continuer)\033[0m")
+        input("\033[0;37m(Appuyer sur Entrée pour continuer)\033[0m")#explication cf OUTILS/confort_de_jeu.py
         res = 2
     elif choix == "2":
         print("Un sentiment de culpabilité vous envahi.")
         gameState["culpabilité"] = True
-        input("\033[0;37m(Appuyer sur Entrée pour continuer)\033[0m")
+        input("\033[0;37m(Appuyer sur Entrée pour continuer)\033[0m")#explication cf OUTILS/confort_de_jeu.py
         res = 5
     else:
         print("Choix invalide.")
-        input("\033[0;37m(Appuyer sur Entrée pour continuer)\033[0m")
+        input("\033[0;37m(Appuyer sur Entrée pour continuer)\033[0m")#explication cf OUTILS/confort_de_jeu.py
         res = 1                  # on reste sur cette page
 
     return res

@@ -9,7 +9,7 @@ def page48(gameState: dict) -> int:
 
     print("1 - Détruire la toile-mère : sans elle, plus de peinture, plus de Gomme")
     print("2 - Finir le chef-d'oeuvre de la Peintresse : quelqu'un doit bien peindre ce monde")
-    if gameState["culpabilité"] == False and gameState["sophie_gommee"] == False: #sophie vivante, alors fin secrete
+    if gameState["culpabilité"] == False and gameState["sophie_gommee"] == False: #sophie vivante, alors fin : le nouveau tableau
         print("3 - Recoudre la toile-mère avec vos trois fragments et l'aide de Sophie")
 
     choix: str = input("> ")

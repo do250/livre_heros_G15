@@ -27,6 +27,7 @@ def page38(gameState: dict) -> int:
         resultat_combat: bool = combat_broyeur_toiles(gameState)
         if resultat_combat == True:
             print("\nLe Broyeur de Toiles explose en toile déchirée. \nAu centre de la salle, sur un socle de pierre, un fragment du picto-mère vous attend.")
+            
             passer_suite()
             res = 39
         elif resultat_combat == False:

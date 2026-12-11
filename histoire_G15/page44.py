@@ -57,7 +57,6 @@ def page44(gameState: dict) -> int:
             res = 45
         elif choix == "2":
             print("\nVous posez les trois fragments du picto-mère aux pieds de la Peintresse. \nElle commence tout de suite un nouveau visage, plus jeune, plus souriant...")
-            print("La Peintresse entre dans le coeur de l'atelier, elle vous attend pour combattre !")
             passer_suite()
             res = 50 #fin : le marché
         else:

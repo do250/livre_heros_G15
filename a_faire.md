@@ -1,5 +1,4 @@
-finir ruines ateliers
-finir ateliers peintresse (rajouter un boss de fin) (mettre 2 fin, cf fin clair obscur (1"mauvaise" / 1"bonne"))
+rajouter un malus de vie a chaque tour pendant le combat si on a l'effet de saignement
 rajouter ASCII (mettre une belle animation pour le volley et pour la parade)
 mettre la liste d'attaques dans gameState pour pouvoir en débloquer pendant l'histoire
 rajouter une sorte de mana pour les attaques (on peut pas utiliser l'attaque un nombre de fois infinis)

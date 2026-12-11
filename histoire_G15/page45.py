@@ -33,18 +33,17 @@ def page45(gameState: dict) -> int:
     else:
         print("\nSur le mur, un seul outil peut vous aider dans le combat :\n")
         print("1 - Le picto du Poing du Maître")
-        print("2 - La Couleur de Vie")
-        print("3 - Le Pinceau d'Or")
+        print("2 - La picto de la Couleur de Vie")
+        print("3 - Le picto du Pinceau d'Or")
         choix: str = input("> ")
 
         if choix == "1":
-            print("\nVous prenez le picto du Poing du Maître. \nVous sentez vos muscles devenir plus fort !")
-            gameState["bonus_degats"] = gameState["bonus_degats"] + 5
-            print("Votre bonus de dégâts passe à :", gameState["bonus_degats"])
+            print("\nVous prenez le picto du Poing du Maître. \nIl est prêt à vous donner un coup de force.")
+            gameState["inventaire"].append({"nom": "picto du poing du maître", "degats": 5})
             passer_suite()
             res = 46
         elif choix == "2":
-            print("\nVous buvez la Couleur de Vie. Vous sentez votre corps se régénérer.")
+            print("\nVous prenez le picto de la Couleur de Vie. Vous sentez votre corps se régénérer.")
             gameState["vie"] = gameState["vie"] + 15
             if gameState["vie"] > gameState["vie_max"]: #on ne peut pas dépasser la vie max du perso
                 gameState["vie"] = gameState["vie_max"]
@@ -52,8 +51,8 @@ def page45(gameState: dict) -> int:
             passer_suite()
             res = 46
         elif choix == "3":
-            print("\nVous prenez le Pinceau d'Or. Il brille et est prêt à repeindre vos blessures.")
-            gameState["inventaire"].append({"nom": "pinceau d'or", "soin": 15})
+            print("\nVous prenez le picto du Pinceau d'Or. Il brille et est prêt à repeindre vos blessures.")
+            gameState["inventaire"].append({"nom": "picto du pinceau d'or", "soin": 15})
             passer_suite()
             res = 46
         else:
