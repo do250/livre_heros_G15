@@ -1,6 +1,10 @@
 # Contexte : les Gestrals sont des créatures innofensives elles sont présentes dans l'histoire, ce ne sont pas des ennemis, ici on vient juste jouer au volley avec eux
 
 import random
+from ASCII.ascii_volley import ascii_volley
+from ASCII.ascii_volley import ascii_coup_gagne
+from ASCII.ascii_volley import ascii_coup_perdu
+from ASCII.ascii_volley import ascii_coup_nul
 
 choix_possible: list = ["Smash", "Amortie", "Contre"]
 points_victoire: int = 3  # le premier à 3 points gagne le match
@@ -40,6 +44,8 @@ def volley_gestral(gameState: dict) -> bool:
     score_joueur: int = 0
     score_gestral: int = 0
 
+    ascii_volley()
+
     while (score_joueur < points_victoire) and (score_gestral < points_victoire): #on vérifie que le gestral n'a pas encore gagné et que le joueur n'a pas encore gagné
         print("--- Score : vous", score_joueur, "-", score_gestral, "Gestral ---")
 
@@ -49,17 +55,22 @@ def volley_gestral(gameState: dict) -> bool:
         print("Le Gestral joue :", choix_possible[coup_gestral]) #avec le nombre coup_gestral qu'on a généré, on affiche le coup du gestral
 
         if coup_joueur == coup_gestral:
+            ascii_coup_nul()
             print("Échange nul, on rejoue !")
         elif coup_joueur == 0 and coup_gestral == 1:
+            ascii_coup_gagne()
             print("Votre Smash écrase l'Amortie du Gestral : point pour vous !")
             score_joueur = score_joueur + 1
         elif coup_joueur == 1 and coup_gestral == 2:
+            ascii_coup_gagne()
             print("Votre Amortie passe le Contre du Gestral : point pour vous !")
             score_joueur = score_joueur + 1
         elif coup_joueur == 2 and coup_gestral == 0:
+            ascii_coup_gagne()
             print("Votre Contre arrête le Smash du Gestral : point pour vous !")
             score_joueur = score_joueur + 1
         else:
+            ascii_coup_perdu()
             print("Point pour le Gestral :", choix_possible[coup_gestral], "bat", choix_possible[coup_joueur], "!")
             score_gestral = score_gestral + 1
 

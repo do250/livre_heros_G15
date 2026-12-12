@@ -1,3 +1,8 @@
+#DEBUT TEST
+from OUTILS.volley_gestral import volley_gestral
+from OUTILS.parade import parade
+#FIN TEST
+
 def menu() -> dict:
     """Création du personnage : retourne le dictionnaire gameState."""
     print("=== CRÉATION DU PERSONNAGE ===")
@@ -25,5 +30,10 @@ def menu() -> dict:
         "PA": 3 #points d'action pour les attaques, remis a 3 au debut de chaque combat
     }
     print(f"Bienvenue, {nom} ! Vitesse : {gameState['vitesse']}, Vie : {gameState['vie']}\n")
+
+    #DEBUT TEST
+    parade(gameState) 
+    #FIN TEST
+
     input("\033[0;37m(Appuyer sur Entrée pour continuer)\033[0m") #explication cf OUTILS/confort_de_jeu.py
     return gameState

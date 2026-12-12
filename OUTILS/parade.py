@@ -1,5 +1,7 @@
 import random
 import time
+from ASCII.ascii_parade import ascii_parade
+from ASCII.ascii_parade import ascii_clash
 
 liste_coups: list = ["-", "o", "*", "+"]  # les 4 coups de pinceau possibles
 temps_parade: float = 5.0  # temps maximum (en secondes) pour écrire la parade
@@ -33,6 +35,7 @@ def parade(gameState: dict) -> bool:
     input("> ")# le joueur lance la parade quand il a mémorisé
 
     print("\n" * 100) #on ajoute 100 lignes vides pour faire disparaître tout le texte précédent de l'écran et que le joueur ne puisse pas tricher en regardant la séquence
+    ascii_parade()
     print("La Gomme passe sur l'écran. Vous devez reproduire la séquence de coups de pinceau pour parer l'attaque !")
 
     print("Vite ! Vous avez", temps_parade, "secondes pour parer !")
@@ -41,6 +44,7 @@ def parade(gameState: dict) -> bool:
     reponse: str = input("Reproduisez la séquence (SANS ESPACES, ex: o*-): ")
 
     fin: float = time.time() #heure dès que le joueur a validé
+    ascii_clash()
     duree: float = fin - debut #temps réellement passé à écrire
     print("Temps :", round(duree, 1), "secondes.") #round(duree) permet d'arrondir le chiffre à l'unité, round(duree, 1) permet d'arrondir à 1 chiffre après la virgule
 
