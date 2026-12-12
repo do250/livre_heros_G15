@@ -20,9 +20,9 @@ def menu() -> dict:
         "toile_detruite": False,
         "toile_sophie_touchee": False,
         "sophie_gommee" : False,
-        "attaques_proche": [{"nom": "attaque1", "degats": 3, "cout": 1}, {"nom": "attaque2", "degats": 8, "cout": 2}], #liste de dictionnaire, chaque dictionnaire représente une attaque
-        "attaques_loin": [{"nom": "attaque1", "degats": 3, "cout": 1}, {"nom": "attaque2", "degats": 8, "cout": 2}] #liste de dictionnaire, chaque dictionnaire représente une attaque
-        "PA": 3, #points d'action pour les attaques, remis a 3 au debut de chaque combat
+        "attaques_proche": [{"nom": "Percée", "degats": 3, "cout": 1}, {"nom": "Foulée Vive", "degats": 7, "cout": 2}], #liste de dictionnaire, chaque dictionnaire représente une attaque
+        "attaques_loin": [{"nom": "Saccage", "degats": 3, "cout": 1}, {"nom": "Stendhal", "degats": 7, "cout": 2}], #liste de dictionnaire, chaque dictionnaire représente une attaque
+        "PA": 3 #points d'action pour les attaques, remis a 3 au debut de chaque combat
     }
     print(f"Bienvenue, {nom} ! Vitesse : {gameState['vitesse']}, Vie : {gameState['vie']}\n")
     input("\033[0;37m(Appuyer sur Entrée pour continuer)\033[0m") #explication cf OUTILS/confort_de_jeu.py

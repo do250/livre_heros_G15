@@ -6,12 +6,13 @@ chance_parade: int = 3  # 1 chance sur 3 qu'une attaque du Névron soit parable
 PA_DEPART: int = 3 #PA (points d'action) au début de chaque combat
 RECHARGE_PA: int = 2 # PA récupérés avec le choix "Recharger"
 
-def choisir_attaque(attaques: list) -> dict:
+def choisir_attaque(gameState: dict, attaques: list) -> dict:
     '''
     affiche les attaques qu'on choisit et renvoie le dict associé
 
-    entrée : attaques : list [{"nom": str, "degats": int}]
-    sortie : dict {"nom": str, "degats": int}
+    entrée : attaques : list [{"nom": str, "degats": int, "cout": int}]
+             gameState : dict {}
+    sortie : dict {"nom": str, "degats": int, "cout": int}
     '''
     compteur: int = 0 #initialise un compteur qui permet de mettre un numéro devant chaque attaque
     while compteur < len(attaques): # len(attaques) permet de récupérer le nombre exact d'attaques dans nos 2 listes du début
