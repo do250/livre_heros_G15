@@ -10,7 +10,7 @@ def page9(gameState: dict) -> int:
     choix: str = input("> ")
 
     if choix == "1":
-        gameState["vitesse"] = gameState["vitesse"] - 5
+        gameState["vitesse"] = gameState["vitesse"] - 3
         print("Votre vitesse diminue de 5. Elle est maintenant de:", gameState["vitesse"])
         passer_suite()
         res = 10

@@ -20,8 +20,8 @@ def menu() -> dict:
         "toile_detruite": False,
         "toile_sophie_touchee": False,
         "sophie_gommee" : False,
-        "attaques_proche": [{"nom": "Percée", "degats": 3, "cout": 1}, {"nom": "Foulée Vive", "degats": 7, "cout": 2}], #liste de dictionnaire, chaque dictionnaire représente une attaque
-        "attaques_loin": [{"nom": "Saccage", "degats": 3, "cout": 1}, {"nom": "Stendhal", "degats": 7, "cout": 2}], #liste de dictionnaire, chaque dictionnaire représente une attaque
+        "attaques_proche": [{"nom": "Percée", "degats": 4, "cout": 1}, {"nom": "Foulée Vive", "degats": 8, "cout": 2}], #liste de dictionnaire, chaque dictionnaire représente une attaque
+        "attaques_loin": [{"nom": "Saccage", "degats": 4, "cout": 1}, {"nom": "Stendhal", "degats": 8, "cout": 2}], #liste de dictionnaire, chaque dictionnaire représente une attaque
         "PA": 3 #points d'action pour les attaques, remis a 3 au debut de chaque combat
     }
     print(f"Bienvenue, {nom} ! Vitesse : {gameState['vitesse']}, Vie : {gameState['vie']}\n")

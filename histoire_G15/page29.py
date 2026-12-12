@@ -7,7 +7,7 @@ def page29(gameState: dict) -> int:
 
     print("La forêt s'assombrit. \nVous vous enfoncez tellement que vous ne voyez plus le ciel. \nVous ressentez un sentiment d'oppression.\n")
     print("Le sentiment d'oppression vous fait perdre de la vitesse. \nVous vous sentez plus lent. Votre vitesse passe de", gameState["vitesse"], "à", gameState["vitesse"] - 5)
-    gameState["vitesse"] = gameState["vitesse"] - 5
+    gameState["vitesse"] = gameState["vitesse"] - 3
 
     if gameState["culpabilité"] == False:
         print("\nVotre soeur se prend les pieds dans une racine et tombe. \nEn essayant de l'aider, vous vous blessez, vous commencez à saigner.")

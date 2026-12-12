@@ -189,19 +189,19 @@ def combat_nevron_classique(gameState: dict) -> bool:
 
 def combat_nevron_sentinelle(gameState: dict) -> bool:
     """Combat contre un névron (monstre). Retourne True si le héros gagne."""
-    monstre: dict = {"nom": "Névron Sentinelle", "vie": 35, "force": 6, "vitesse": 10, "portee_faible": "loin"}
+    monstre: dict = {"nom": "Névron Sentinelle", "vie": 28, "force": 5, "vitesse": 10, "portee_faible": "loin"}
     res: bool = combat(gameState, monstre)
     return res
 
 def combat_nevron_gardien(gameState: dict) -> bool:
     """Combat contre un névron (monstre). Retourne True si le héros gagne."""
-    monstre: dict = {"nom": "Névron Gardien", "vie": 45, "force": 8, "vitesse": 15,"portee_faible": "proche"}
+    monstre: dict = {"nom": "Névron Gardien", "vie": 32, "force": 6, "vitesse": 12,"portee_faible": "proche"}
     res: bool = combat(gameState, monstre)
     return res
 
 def combat_broyeur_toiles(gameState: dict) -> bool:
     """Combat contre un névron (monstre). Retourne True si le héros gagne."""
-    monstre: dict = {"nom": "Broyeur de Toiles", "vie": 60, "force": 10, "vitesse": 14,"portee_faible": "loin"}
+    monstre: dict = {"nom": "Broyeur de Toiles", "vie": 40, "force": 7, "vitesse": 12,"portee_faible": "loin"}
     res: bool = combat(gameState, monstre)
     return res
 
@@ -211,18 +211,18 @@ def combat_broyeur_toiles(gameState: dict) -> bool:
 
 def combat_peintresse(gameState: dict) -> bool:
     """Combat contre la Peintresse (boss final). Retourne True si le héros gagne."""
-    monstre: dict = {"nom": "La Peintresse", "vie": 80, "force": 12, "vitesse": 16, "portee_faible": "proche"}
+    monstre: dict = {"nom": "La Peintresse", "vie": 55, "force": 8, "vitesse": 16, "portee_faible": "loin"}
     res: bool = combat(gameState, monstre)
     return res
 
 def combat_peintresse_enragee(gameState: dict) -> bool:
     """Combat contre la Peintresse (boss final). Retourne True si le héros gagne."""
-    monstre: dict = {"nom": "La Peintresse", "vie": 100, "force": 15, "vitesse": 100, "portee_faible": "proche"}
+    monstre: dict = {"nom": "La Peintresse", "vie": 70, "force": 10, "vitesse": 100, "portee_faible": "proche"}
     res: bool = combat(gameState, monstre)
     return res
 
 def combat_peintresse_enragee_aveugle(gameState: dict) -> bool:
     """Combat contre la Peintresse (boss final). Retourne True si le héros gagne."""
-    monstre: dict = {"nom": "La Peintresse", "vie": 100, "force": 15, "vitesse": 1, "portee_faible": "proche"}
+    monstre: dict = {"nom": "La Peintresse", "vie": 70, "force": 9, "vitesse": 1, "portee_faible": "proche"}
     res: bool = combat(gameState, monstre)
     return res

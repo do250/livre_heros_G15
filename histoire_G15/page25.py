@@ -10,12 +10,12 @@ def page25(gameState: dict) -> int:
     choix: str = input("> ")
 
     if choix == "1":
-        gameState["attaques_proche"].append({"nom": "Fleuret Furieux", "degats": 11, "cout": 3})
+        gameState["attaques_proche"].append({"nom": "Fleuret Furieux", "degats": 12, "cout": 3})
         print('Vous maitrisez maintenant une nouvelle attaque nommée "Fleuret Furieux".')
         passer_suite()
         res = 26
     elif choix == "2":
-        gameState["attaques_loin"].append({"nom": "Hommage à Gustave", "degats": 11, "cout": 3})
+        gameState["attaques_loin"].append({"nom": "Hommage à Gustave", "degats": 12, "cout": 3})
         print('Vous maitrisez maintenant une nouvelle attaque nommée "Hommage à Gustave".')
         passer_suite()
         res = 26

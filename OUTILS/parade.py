@@ -2,7 +2,7 @@ import random
 import time
 
 liste_coups: list = ["-", "o", "*", "+"]  # les 4 coups de pinceau possibles
-temps_parade: float = 10.0  # temps maximum (en secondes) pour écrire la parade
+temps_parade: float = 5.0  # temps maximum (en secondes) pour écrire la parade
 
 def parade(gameState: dict) -> bool:
     '''
