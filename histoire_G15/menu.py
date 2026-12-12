@@ -14,13 +14,15 @@ def menu() -> dict:
         "checkpoint_falaise": False, #permet de savoir si le joueur a déjà atteint le checkpoint de la falaise (afin de ne pas lui faire revivre la scène)
         "checkpoint_foret": False, #permet de savoir si le joueur a déjà atteint le checkpoint de la forêt (afin de ne pas lui faire revivre la scène)
         "checkpoint_ruine": False, #permet de savoir si le joueur a déjà atteint le checkpoint de la ruine (afin de ne pas lui faire revivre la scène)
-        "saignement": False,
         "fragment_picto_mere": 0, #permet de savoir combien de fragments du picto-mère le joueur a récupéré
         "indice_atelier" : False,
         "tissu_arrache" : False,
         "toile_detruite": False,
         "toile_sophie_touchee": False,
-        "sophie_gommee" : False
+        "sophie_gommee" : False,
+        "attaques_proche": [{"nom": "attaque1", "degats": 3, "cout": 1}, {"nom": "attaque2", "degats": 8, "cout": 2}], #liste de dictionnaire, chaque dictionnaire représente une attaque
+        "attaques_loin": [{"nom": "attaque1", "degats": 3, "cout": 1}, {"nom": "attaque2", "degats": 8, "cout": 2}] #liste de dictionnaire, chaque dictionnaire représente une attaque
+        "PA": 3, #points d'action pour les attaques, remis a 3 au debut de chaque combat
     }
     print(f"Bienvenue, {nom} ! Vitesse : {gameState['vitesse']}, Vie : {gameState['vie']}\n")
     input("\033[0;37m(Appuyer sur Entrée pour continuer)\033[0m") #explication cf OUTILS/confort_de_jeu.py

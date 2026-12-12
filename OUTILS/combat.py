@@ -3,9 +3,8 @@ from OUTILS.parade import parade
 
 chance_parade: int = 3  # 1 chance sur 3 qu'une attaque du Névron soit parable
 
-attaques_loin: list = [{"nom": "attaque1", "degats": 3},{"nom": "attaque2", "degats": 8}] #liste de dictionnaire, chaque dictionnaire représente une attaque
-attaques_proche: list = [{"nom": "attaque1", "degats": 3},{"nom": "attaque2", "degats": 8}]#liste de dictionnaire, chaque dictionnaire représente une attaque
-
+PA_DEPART: int = 3 #PA (points d'action) au début de chaque combat
+RECHARGE_PA: int = 2 # PA récupérés avec le choix "Recharger"
 
 def choisir_attaque(attaques: list) -> dict:
     '''
@@ -16,7 +15,7 @@ def choisir_attaque(attaques: list) -> dict:
     '''
     compteur: int = 0 #initialise un compteur qui permet de mettre un numéro devant chaque attaque
     while compteur < len(attaques): # len(attaques) permet de récupérer le nombre exact d'attaques dans nos 2 listes du début
-        print(compteur + 1, "-", attaques[compteur]["nom"], "(", attaques[compteur]["degats"], "degats)") #on ajoute 1 au compteur pour que le premier numéro d'attaque ne soit pas 0
+        print(compteur + 1, "-", attaques[compteur]["nom"], "(", attaques[compteur]["degats"], "degats,", attaques[compteur]["cout"], "PA )") #on ajoute 1 au compteur pour que le premier numéro d'attaque ne soit pas 0
         compteur = compteur + 1
 
     res: dict = attaques[0] #on initialise res avec la première attaque de la liste
@@ -24,8 +23,11 @@ def choisir_attaque(attaques: list) -> dict:
     while saisie_valide == False:
         numero: str = input("Votre attaque (numéro) : ")
         if numero.isdigit() and 1 <= int(numero) <= len(attaques): #isdigit() permet de vérifier si la saisie est un chiffre (renvoie False pour "abc", "-2", " " etc...), et on vérifie que le chiffre est bien compris entre 1 et le nombre d'attaques 
-            saisie_valide = True #si la saisie est valide, on met la variable à True pour sortir de la boucle while
-            res = attaques[int(numero) - 1] #on soustrait 1 au compteur pour retrouver le bon numéro (car on avait ajouté +1 juste avant) (la liste commence à 0 alors que l'affichage commence à 1)
+            if gameState["PA"] >= attaques[int(numero) - 1]["cout"]: #on vérifie que le joueur a assez de PA
+                saisie_valide = True #si la saisie est valide, on met la variable à True pour sortir de la boucle while
+                res = attaques[int(numero) - 1] #on soustrait 1 au compteur pour retrouver le bon numéro (car on avait ajouté +1 juste avant) (la liste commence à 0 alors que l'affichage commence à 1)
+            else:
+                print("Pas assez de PA pour cette attaque (il vous reste", gameState["PA"], "PA).")
         else:
             print("Choix invalide. Entrez un numéro entre 1 et", len(attaques))
     return res
@@ -41,9 +43,14 @@ def attaquer(gameState: dict, monstre: dict, attaques: list, portee: str) -> Non
              portee : str ("proche" ou "loin")
     sortie : None
     '''
-    attaque: dict = choisir_attaque(attaques) #on récupère l'attaque choisie par le joueur
+    attaque: dict = choisir_attaque(gameState, attaques) #on récupère l'attaque choisie par le joueur
+    
+    gameState["PA"] = gameState["PA"] - attaque["cout"]
+    print("Vous dépensez", attaque["cout"], "PA. Il vous reste", gameState["PA"], "PA.")
+
     degats: int = attaque["degats"] #on récupère la valeur de dégâts de l'attaque qui est stockée dans nos 2 listes du début (attaques est une liste, on lui donne la valeur d'une des 2 listes dans la fonction tour_joueur)
     degats = degats + gameState["bonus_degats"] #on ajoute le bonus permanent donné par les objets utilisés (cf utiliser_objet)
+    
     if gameState["bonus_degats"] > 0:
         print("Votre bonus de dégâts s'applique : +", gameState["bonus_degats"])
     if monstre["portee_faible"] == portee:
@@ -110,13 +117,17 @@ def tour_joueur(gameState: dict, monstre: dict) -> None:
         print("1 : Attaquer de loin")
         print("2 : Attaquer de près")
         print("3 : Utiliser un objet")
+        print("4 : Recharger ( +", RECHARGE_PA, "PA )")
         choix: str = input("Votre choix :")
         if choix == "1":
-            attaquer(gameState, monstre, attaques_loin, "loin") #donne les valeurs que la fonction attaquer va prendre, dans ce cas là elle prendra la liste d'attaque loin
+            attaquer(gameState, monstre, gameState["attaques_loin"], "loin") #donne les valeurs que la fonction attaquer va prendre, dans ce cas là elle prendra la liste d'attaque loin
         elif choix == "2":
-            attaquer(gameState, monstre, attaques_proche, "proche")#donne les valeurs que la fonction attaquer va prendre, dans ce cas là elle prendra la liste d'attaque proche
+            attaquer(gameState, monstre, gameState["attaques_proche"], "proche")#donne les valeurs que la fonction attaquer va prendre, dans ce cas là elle prendra la liste d'attaque proche
         elif choix == "3":
             utiliser_objet(gameState)
+        elif choix == "4":
+            gameState["PA"] = gameState["PA"] + RECHARGE_PA #le joueur récupère des PA (points d'actions) au lieu d'attaquer
+            print("Vous vous concentrez. Vous avez maintenant", gameState["PA"], "PA.")
         else:
             print("Choix inconnu, votre tour est gâché !")
 
@@ -153,6 +164,9 @@ def combat(gameState: dict, monstre: dict) -> bool:
     sortie : bool
     '''
     res: bool = False
+    gameState["PA"] = PA_DEPART #au début de chaque combat on a les PA de départ
+    print("Le combat commence ! Vous avez", gameState["PA"], "PA (points d'action), chaque attaque consomme des PA.")
+
     while gameState["vie"] > 0 and monstre["vie"] > 0: #on regarde si le joueur et le monstre ont encore de la vie, sinon le combat s'arrête
         if gameState["vitesse"] >= monstre["vitesse"]:
             tour_joueur(gameState, monstre)

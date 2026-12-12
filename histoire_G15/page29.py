@@ -11,7 +11,7 @@ def page29(gameState: dict) -> int:
 
     if gameState["culpabilité"] == False:
         print("\nVotre soeur se prend les pieds dans une racine et tombe. \nEn essayant de l'aider, vous vous blessez, vous commencez à saigner.")
-        gameState["saignement"] = True
+        gameState["vie"] = gameState["vie"] - 3
 
     print("\n1 - Partir le plus vite possible de cet endroit sombre")
     choix: str = input("> ")
